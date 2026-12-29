@@ -43,14 +43,40 @@
 
       <!-- Instructions Modal -->
       <section id="instructionsPanel" class="modal-overlay hidden" aria-label="Instructions">
-        <div class="modal-card">
-          <h2 class="modal-title">How to Play</h2>
-          <ul class="instructions-list">
-            <li><strong>Rotate Mirrors:</strong> Click or drag heliostat mirrors to redirect sunlight beams.</li>
-            <li><strong>Nourish Bonsai:</strong> Guide the beam onto every shaded bonsai tree to help it bloom.</li>
-            <li><strong>Mind the Terraces:</strong> Stone walls and wooden platforms cast shadows you must route around.</li>
-            <li><strong>Complete the Garden:</strong> Keep all trees bathed in warm sunlight to clear each level.</li>
-          </ul>
+        <div class="modal-card modal-card-wide">
+          <div class="title-badge">How to Play</div>
+          <h2 class="modal-title">Garden Guide</h2>
+          <p class="modal-subtitle">Redirect golden sunlight across the terraces to awaken every bonsai.</p>
+          <div class="instructions-grid">
+            <article class="instruction-card">
+              <div class="instruction-icon" aria-hidden="true">🪞</div>
+              <div>
+                <h3>Rotate Sun Mirrors</h3>
+                <p>Click or drag heliostat mirrors to adjust their angle and steer the beam of sunlight across the garden.</p>
+              </div>
+            </article>
+            <article class="instruction-card">
+              <div class="instruction-icon" aria-hidden="true">☀</div>
+              <div>
+                <h3>Illuminate Moving Collectors</h3>
+                <p>Track and hit the drifting solar collectors to charge them up. Keep the beam steady until each one glows bright.</p>
+              </div>
+            </article>
+            <article class="instruction-card">
+              <div class="instruction-icon" aria-hidden="true">🎯</div>
+              <div>
+                <h3>Manage the Move Budget</h3>
+                <p>Each mirror rotation costs a move. Plan your angles carefully to clear the level before your move budget runs out.</p>
+              </div>
+            </article>
+            <article class="instruction-card">
+              <div class="instruction-icon" aria-hidden="true">🌿</div>
+              <div>
+                <h3>Avoid Branch Obstacles</h3>
+                <p>Gnarled bonsai branches block light rays. Bounce your beam cleanly around or between them to reach the collectors.</p>
+              </div>
+            </article>
+          </div>
           <button id="btnCloseInstructions" class="menu-btn menu-btn-primary modal-back-btn" type="button">
             Back to Menu
           </button>
