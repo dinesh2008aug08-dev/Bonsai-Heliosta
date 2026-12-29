@@ -657,3 +657,101 @@ function loop(timestamp) {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 requestAnimationFrame(loop);
+
+// Main Menu & UI Controls
+const mainMenu = document.getElementById("mainMenu");
+const instructionsPanel = document.getElementById("instructionsPanel");
+const levelsPanel = document.getElementById("levelsPanel");
+const btnStart = document.getElementById("btnStart");
+const btnLevels = document.getElementById("btnLevels");
+const btnInstructions = document.getElementById("btnInstructions");
+const btnSound = document.getElementById("btnSound");
+const soundIcon = document.getElementById("soundIcon");
+const soundLabel = document.getElementById("soundLabel");
+const btnCloseInstructions = document.getElementById("btnCloseInstructions");
+const btnCloseLevels = document.getElementById("btnCloseLevels");
+const btnBackToMenu = document.getElementById("btnBackToMenu");
+const levelGrid = document.getElementById("levelGrid");
+
+const uiState = {
+  screen: "menu",
+  soundEnabled: true,
+  currentLevel: 1,
+};
+
+let audioCtx = null;
+
+function playChime(freq = 523.25) {
+  if (!uiState.soundEnabled) return;
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch {
+    // Audio playback unavailable
+  }
+}
+
+function showScreen(screen) {
+  uiState.screen = screen;
+  mainMenu.classList.toggle("hidden", screen !== "menu");
+  instructionsPanel.classList.toggle("hidden", screen !== "instructions");
+  levelsPanel.classList.toggle("hidden", screen !== "levels");
+  btnBackToMenu.classList.toggle("hidden", screen !== "playing");
+}
+
+function startLevel(levelNumber) {
+  uiState.currentLevel = levelNumber;
+  playChime(659.25);
+  showScreen("playing");
+}
+
+btnStart.addEventListener("click", () => startLevel(uiState.currentLevel));
+btnLevels.addEventListener("click", () => {
+  playChime(587.33);
+  showScreen("levels");
+});
+btnInstructions.addEventListener("click", () => {
+  playChime(493.88);
+  showScreen("instructions");
+});
+btnCloseInstructions.addEventListener("click", () => {
+  playChime(440);
+  showScreen("menu");
+});
+btnCloseLevels.addEventListener("click", () => {
+  playChime(440);
+  showScreen("menu");
+});
+btnBackToMenu.addEventListener("click", () => {
+  playChime(392);
+  showScreen("menu");
+});
+
+btnSound.addEventListener("click", () => {
+  uiState.soundEnabled = !uiState.soundEnabled;
+  btnSound.setAttribute("aria-pressed", String(uiState.soundEnabled));
+  btnSound.classList.toggle("muted", !uiState.soundEnabled);
+  soundIcon.textContent = uiState.soundEnabled ? "🔊" : "🔇";
+  soundLabel.textContent = uiState.soundEnabled ? "Sound: On" : "Sound: Off";
+  if (uiState.soundEnabled) {
+    playChime(523.25);
+  }
+});
+
+levelGrid.addEventListener("click", (event) => {
+  const tile = event.target.closest(".level-tile");
+  if (!tile) return;
+  const level = Number(tile.dataset.level) || 1;
+  startLevel(level);
+});
